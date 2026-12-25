@@ -222,7 +222,7 @@ $('file').onchange=e=>{
     photo=c.toDataURL('image/jpeg',.8);say('ใส่รูปแล้ว')};im.src=r.result};
   r.readAsDataURL(f)
 };
-const th=t=>new Date(t).toLocaleDateString('th-TH',{day:'numeric',month:'long',year:'numeric'});
+const th=t=>{const d=new Date(t);return d.getDate()+' '+'มกราคม กุมภาพันธ์ มีนาคม เมษายน พฤษภาคม มิถุนายน กรกฎาคม สิงหาคม กันยายน ตุลาคม พฤศจิกายน ธันวาคม'.split(' ')[d.getMonth()]+' '+(d.getFullYear()+543)};
 // อวยพรเมื่อวันนี้ตรงกับวันเกิดของเจ้าของบัตร
 function greet(c){
   const t=new Date(),b=new Date(c.birth),d=new Date(t.getFullYear(),b.getMonth(),b.getDate());
@@ -242,7 +242,7 @@ $('form').onsubmit=e=>{
   e.preventDefault();
   const m=$('birth').value.trim().replace(/[๐-๙]/g,d=>d.charCodeAt(0)-3664).replace(/^(\d\d)(\d\d)(\d{4})$/,'$1/$2/$3').match(/^(\d\d?)\D(\d\d?)\D(\d{4})$/);
   let b;
-  if(m){const y=+m[3]>2400?m[3]-543:+m[3];b=new Date(y,m[2]-1,+m[1]);if(b.getDate()!==+m[1]||b.getMonth()!==m[2]-1||b>new Date()||y<1900)b=null}
+  if(m){const y=+m[3]>=1900&&+m[3]<=2100?+m[3]:m[3]-543;b=new Date(2000,0,1);b.setFullYear(y,m[2]-1,+m[1]);if(!+m[3]||b.getDate()!==+m[1]||b.getMonth()!==m[2]-1||b>new Date())b=null}
   if(!b){say('วันเกิดไม่ถูกต้อง พิมพ์แบบ วว/ดด/ปปปป (พ.ศ.)');return}
   const a=new Date(),x=new Date(a.getFullYear(),a.getMonth()+2,a.getDate());
   if(x.getDate()!==a.getDate())x.setDate(0);
